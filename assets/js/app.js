@@ -24,14 +24,100 @@
   function tel() { return "tel:" + (C.phone || "").replace(/\s/g, ""); }
   function orderMsg(p) { return t("js.orderTpl").replace("{name}", p.name).replace("{price}", p.price).replace("{unit}", p.unit); }
 
-  function card(p) {
+  /* ---- cart ---- */
+  var CK = C.cartKey || "dokkan-cart";
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  function num(v) {
+    return parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return ARD.indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
+  }
+  function fmt(n) { return String(Math.round(n * 100) / 100); }
+  function cartGet() { try { return JSON.parse(localStorage.getItem(CK) || "[]"); } catch (e) { return []; } }
+  function cartSet(v) { try { localStorage.setItem(CK, JSON.stringify(v)); } catch (e) {} }
+  function cartBadge() {
+    var b = document.getElementById("cartCount");
+    if (!b) return;
+    var n = cartGet().reduce(function (a, i) { return a + i.q; }, 0);
+    b.textContent = fmt(n);
+    b.className = "badge num" + (n ? "" : " hide");
+  }
+  function cartTotal() { return cartGet().reduce(function (a, i) { return a + i.p * i.q; }, 0); }
+  function cartAdd(id, kind, name, price, unit) {
+    var c = cartGet(), f = null;
+    for (var i = 0; i < c.length; i++) { if (c[i].id === id) f = c[i]; }
+    if (f) { f.q += 1; } else { c.push({ id: id, k: kind, n: name, p: num(price), u: unit, q: 1 }); }
+    cartSet(c); cartRender(); toast(t("cart.added"));
+  }
+  function cartQty(id, d) {
+    var c = cartGet();
+    for (var i = 0; i < c.length; i++) {
+      if (c[i].id === id) { c[i].q += d; if (c[i].q < 1) { c.splice(i, 1); } break; }
+    }
+    cartSet(c); cartRender();
+  }
+  function cartRemove(id) { cartSet(cartGet().filter(function (x) { return x.id !== id; })); cartRender(); }
+  function cartMsg() {
+    var c = cartGet();
+    var lines = c.map(function (i) { return "• " + i.n + " × " + fmt(i.q) + " — " + fmt(i.p * i.q) + " " + t("js.egp"); });
+    return t("cart.msgHdr") + "\n" + lines.join("\n") + "\n" + t("cart.msgTotal") + ": " + fmt(cartTotal()) + " " + t("js.egp");
+  }
+  function cartRender() {
+    var box = document.getElementById("cartItems");
+    if (!box) return;
+    var c = cartGet();
+    box.innerHTML = c.length ? c.map(function (i) {
+      return '<div class="ci"><div class="ci-t"><b>' + esc(i.n) + '</b><span>' + esc(i.u) + "</span></div>" +
+        '<div class="ci-q"><button type="button" data-q="-1" data-id="' + esc(i.id) + '" aria-label="-">−</button><b class="num">' + fmt(i.q) + "</b>" +
+        '<button type="button" data-q="1" data-id="' + esc(i.id) + '" aria-label="+">+</button></div>' +
+        '<b class="ci-p num">' + fmt(i.p * i.q) + "</b>" +
+        '<button type="button" class="ci-x" data-rm="' + esc(i.id) + '" aria-label="' + esc(t("cart.remove")) + '">×</button></div>';
+    }).join("") : '<p class="ci-empty">' + esc(t("cart.empty")) + "</p>";
+    var tot = document.getElementById("cartTotal");
+    if (tot) tot.textContent = fmt(cartTotal()) + " " + t("js.egp");
+    var snd = document.getElementById("cartSend");
+    if (snd) { snd.href = waLink(cartMsg()); snd.className = "btn send" + (c.length ? "" : " off"); }
+    cartBadge();
+  }
+  function toast(m) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = m; el.className = "toast on";
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.className = "toast"; }, 1800);
+  }
+  function cartOpen(open) {
+    var d = document.getElementById("cartDrawer");
+    if (!d) return;
+    var on = open === undefined ? !d.classList.contains("open") : !!open;
+    d.classList.toggle("open", on);
+    var ov = document.getElementById("cartOv");
+    if (ov) ov.classList.toggle("open", on);
+    document.documentElement.classList.toggle("lock", on);
+  }
+  function cartShell() {
+    if (document.getElementById("cartShell")) return;
+    var el = document.createElement("div");
+    el.id = "cartShell"; el.className = "cartshell";
+    el.innerHTML = '<div class="cartov" id="cartOv"></div>' +
+      '<aside class="cartdrw" id="cartDrawer" aria-label="' + esc(t("cart.h")) + '">' +
+      '<div class="cart-hd"><b>' + esc(t("cart.h")) + '</b><button type="button" id="cartClose" aria-label="' + esc(t("cart.close")) + '">×</button></div>' +
+      '<div class="cart-bd" id="cartItems"></div>' +
+      '<div class="cart-ft"><div class="cart-tot"><span>' + esc(t("cart.total")) + '</span><b id="cartTotal" class="num"></b></div>' +
+      '<a class="btn send off" id="cartSend" href="#" target="_blank" rel="noopener">' + esc(t("cart.send")) + '</a>' +
+      '<p class="cart-note">' + esc(t("cart.note")) + '</p></div></aside>' +
+      '<div class="toast" id="toast"></div>';
+    document.body.appendChild(el);
+    cartRender();
+  }
+
+  function card(p, i) {
     return '<article class="p" data-cat="' + esc(p.cat) + '" data-name="' + esc((p.name || "").toLowerCase()) + '">' +
       '<div class="img">' + (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") + ic(p.art) + "</div>" +
       '<div class="body"><span class="cat">' + esc(p.catL) + "</span><h3>" + esc(p.name) + "</h3>" +
       '<span class="unit">' + esc(p.unit) + "</span>" +
       '<div class="foot"><span class="price num">' + esc(p.price) + " <small>" + esc(t("js.egp")) + "</small>" +
       (p.old ? ' <small style="text-decoration:line-through">' + esc(p.old) + "</small>" : "") + "</span>" +
-      '<a class="ord" href="' + waLink(orderMsg(p)) + '" target="_blank" rel="noopener">' + esc(t("cta.order")) + "</a></div></div></article>";
+      '<div class="foot-b"><button class="add" type="button" data-add="p' + i + '" data-k="p" data-n="' + esc(p.name) + '" data-p="' + esc(p.price) + '" data-u="' + esc(p.unit) + '">' + esc(t("cart.add")) + "</button>" +
+      '<a class="ord" href="' + waLink(orderMsg(p)) + '" target="_blank" rel="noopener">' + esc(t("cta.order")) + "</a></div></div></div></article>";
   }
 
   function chrome() {
@@ -43,6 +129,7 @@
           return '<a href="' + href(k) + '"' + (page === k ? ' aria-current="page"' : "") + ">" + esc(t("nav." + k)) + "</a>";
         }).join("") + "</nav>" +
         '<div class="top-end"><a class="tel num" dir="ltr" href="' + tel() + '">' + esc(C.phone || "") + "</a>" +
+        '<button class="cartbtn" type="button" id="cartBtn" aria-label="' + esc(t("cart.h")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 10.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.5z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span class="badge num hide" id="cartCount">0</span></button>' +
         '<button class="lang" type="button" id="langBtn">' + (lang === "ar" ? "EN" : "ع") + "</button></div></div>";
       var lb = document.getElementById("langBtn");
       if (lb) lb.addEventListener("click", function () { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem(LK, lang); load(); });
@@ -174,11 +261,24 @@
       var m = document.querySelector('meta[name="description"]');
       if (m) m.setAttribute("content", t("meta.desc"));
       chrome();
+      cartShell();
       var host = document.querySelector("[data-render]");
       var key = host ? host.getAttribute("data-render") : page;
       if (R[key]) host.innerHTML = R[key]();
       if (key === "home") wireCatalog();
     }).catch(function (e) { console.error(e); });
   }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-add]");
+    if (a) { e.preventDefault(); cartAdd(a.getAttribute("data-add"), a.getAttribute("data-k") || "p", a.getAttribute("data-n"), a.getAttribute("data-p"), a.getAttribute("data-u")); return; }
+    var q = e.target.closest("[data-q]");
+    if (q) { e.preventDefault(); cartQty(q.getAttribute("data-id"), parseInt(q.getAttribute("data-q"), 10)); return; }
+    var r = e.target.closest("[data-rm]");
+    if (r) { e.preventDefault(); cartRemove(r.getAttribute("data-rm")); return; }
+    if (e.target.closest("#cartBtn")) { e.preventDefault(); cartOpen(); return; }
+    if (e.target.closest("#cartClose") || e.target.closest("#cartOv")) { e.preventDefault(); cartOpen(false); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cartOpen(false); });
+
   load();
 })();
