@@ -9,12 +9,12 @@
   var NAV = ["home", "offers", "delivery", "about", "contact"];
 
   var ART = {
-    bag: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 36h44l-4 44H32z"/><path d="M40 36v-8a10 10 0 0 1 20 0v8"/><path d="M36 50h28"/></svg>',
-    bottle: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 22h14v10l6 10v38a6 6 0 0 1-6 6H43a6 6 0 0 1-6-6V42l6-10z"/><path d="M40 52h20M40 64h14"/></svg>',
-    box: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="26" y="30" width="48" height="44" rx="4"/><path d="M26 44h48M50 30v14M38 58h24"/></svg>',
-    can: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="34" y="26" width="32" height="50" rx="8"/><path d="M34 40h32M34 60h32"/></svg>',
-    pen: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M34 66l6-16 28-28 10 10-28 28z"/><path d="M40 50l10 10M68 22l10 10"/></svg>',
-    book: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="24" width="44" height="52" rx="4"/><path d="M36 24v52M44 40h20M44 52h14"/></svg>'
+    bag: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 34h48l-4 46a4 4 0 0 1-4 3.6H34a4 4 0 0 1-4-3.6z" fill="#1D3FB5"/><path d="M26 34h48l-1 11H27z" fill="#152E86"/><path d="M38 34v-7a12 12 0 0 1 24 0v7" fill="none" stroke="#FFC531" stroke-width="5" stroke-linecap="round"/><rect x="36" y="56" width="28" height="4" rx="2" fill="#E8ECFB"/></svg>',
+    bottle: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 20h14v9l7 11v40a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6V40l7-11z" fill="#1D3FB5"/><rect x="43" y="20" width="14" height="8" rx="3" fill="#FFC531"/><rect x="42" y="52" width="22" height="16" rx="2" fill="#E8ECFB"/><rect x="46" y="58" width="14" height="2.6" rx="1.3" fill="#1D3FB5"/><rect x="46" y="63" width="9" height="2.6" rx="1.3" fill="#152E86"/></svg>',
+    box: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="30" width="52" height="46" rx="5" fill="#1D3FB5"/><rect x="24" y="30" width="52" height="13" rx="5" fill="#152E86"/><rect x="44" y="30" width="12" height="46" fill="#FFC531"/><rect x="32" y="56" width="14" height="3" rx="1.5" fill="#E8ECFB"/></svg>',
+    can: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="33" y="24" width="34" height="54" rx="9" fill="#1D3FB5"/><rect x="33" y="36" width="34" height="10" fill="#FFC531"/><rect x="33" y="58" width="34" height="4" fill="#152E86"/><ellipse cx="50" cy="24" rx="17" ry="5" fill="#E8ECFB"/></svg>',
+    pen: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 68l7-17 29-29 12 12-29 29z" fill="#FFC531"/><path d="M32 68l7-17 12 12z" fill="#1D3FB5"/><path d="M68 22l12 12-5 5-12-12z" fill="#152E86"/><rect x="46" y="42" width="9" height="3" rx="1.5" fill="#fff" transform="rotate(-45 50 43)"/></svg>',
+    book: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="26" y="22" width="48" height="56" rx="5" fill="#1D3FB5"/><rect x="26" y="22" width="10" height="56" fill="#152E86"/><rect x="42" y="34" width="24" height="4" rx="2" fill="#FFC531"/><rect x="42" y="44" width="18" height="4" rx="2" fill="#E8ECFB"/><rect x="42" y="54" width="21" height="4" rx="2" fill="#E8ECFB"/></svg>'
   };
   function ic(a) { return ART[a] || ART.box; }
   function t(p) { var a = p.split("."), v = data; for (var i = 0; i < a.length; i++) { if (v == null) return ""; v = v[a[i]]; } return v == null ? "" : v; }
@@ -141,6 +141,7 @@
         '<p style="margin-top:10px;font-size:14px;color:#CFD8F7">' + esc(t("foot.about")) + "</p>" +
         '<span class="demo-tag">' + esc(t("foot.demo")) + "</span></div>" +
         '<div><h4>' + esc(t("foot.linksH")) + "</h4>" + NAV.map(function (k) { return '<a href="' + href(k) + '">' + esc(t("nav." + k)) + "</a>"; }).join("") + "</div>" +
+        '<div><h4>' + esc(t("home.allCats")) + "</h4>" + (t("cats") || []).slice(0, 4).map(function (c) { return '<a href="index.html">' + esc(c.label) + "</a>"; }).join("") + "</div>" +
         '<div><h4>' + esc(t("foot.contactH")) + "</h4>" +
         '<a class="num" dir="ltr" href="' + tel() + '">' + esc(C.phone || "") + "</a>" +
         '<a href="' + waLink(t("js.waIntro")) + '" target="_blank" rel="noopener">WhatsApp</a>' +
@@ -158,16 +159,39 @@
   }
 
   var R = {};
+  var VIS2 = '<svg class="vis2" viewBox="0 0 460 300" role="img" aria-label="دكان">' +
+    '<rect width="460" height="300" rx="16" fill="#E8ECFB"/>' +
+    '<circle cx="360" cy="70" r="72" fill="#FFFDF7" opacity=".75"/>' +
+    '<rect x="0" y="232" width="460" height="68" fill="#D7DEF7"/>' +
+    '<path d="M120 120h180l-14 110H134z" fill="#1D3FB5"/>' +
+    '<path d="M120 120h180l-4 26H124z" fill="#152E86"/>' +
+    '<path d="M150 120v-14a60 60 0 0 1 120 0v14" fill="none" stroke="#FFC531" stroke-width="12" stroke-linecap="round"/>' +
+    '<rect x="164" y="160" width="60" height="42" rx="6" fill="#FFC531"/>' +
+    '<rect x="172" y="170" width="44" height="5" rx="2.5" fill="#152E86"/>' +
+    '<rect x="172" y="182" width="30" height="5" rx="2.5" fill="#152E86" opacity=".6"/>' +
+    '<rect x="238" y="150" width="42" height="52" rx="8" fill="#FFFDF7"/>' +
+    '<rect x="246" y="162" width="26" height="4" rx="2" fill="#1D3FB5"/>' +
+    '<rect x="246" y="172" width="18" height="4" rx="2" fill="#1D3FB5" opacity=".5"/>' +
+    '<g transform="translate(300 26) rotate(9)"><rect width="126" height="46" rx="12" fill="#FFC531"/><text x="63" y="29" text-anchor="middle" font-family="Rubik,sans-serif" font-size="16" font-weight="700" fill="#152E86">توصيل سريع</text></g>' +
+    "</svg>";
+
   R.home = function () {
     var cats = t("cats") || [], prods = t("products") || [];
-    return '<section class="band"><div class="wrap"><h1>' + esc(t("home.h1")) + "</h1><p>" + esc(t("home.p")) + "</p>" +
+    return '<section class="band"><div class="wrap"><div class="hero2">' +
+      '<div class="hero2-t"><span class="eyebrow">' + esc(t("home.eyebrow")) + "</span><h1>" + esc(t("home.h1")) + "</h1><p>" + esc(t("home.p")) + "</p>" +
       '<div class="searchbox"><input id="q" type="search" placeholder="' + esc(t("home.searchPh")) + '" aria-label="' + esc(t("home.searchPh")) + '"><button type="button" id="qBtn">' + esc(t("home.searchBtn")) + "</button></div>" +
-      "</div></section>" +
+      '<div class="hero-pts">' + (t("trust") || []).slice(0, 2).map(function (x) { return "<span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg>" + esc(x.a) + "</span>"; }).join("") + "</div></div>" +
+      '<div class="hero2-v">' + VIS2 + "</div>" +
+      "</div></div></section>" +
+      '<section class="trustbar"><div class="wrap">' + (t("trust") || []).map(function (x, i) {
+        var ics = ['<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>', '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>', '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>'];
+        return '<div><span class="ic">' + ics[i % 3] + "</span><span><b>" + esc(x.a) + "</b><small>" + esc(x.b) + "</small></span></div>";
+      }).join("") + "</div></section>" +
       '<div class="wrap"><div class="chips" id="chips">' + cats.map(function (c, i) {
         return '<button class="chip' + (i === 0 ? " on" : "") + '" type="button" data-cat="' + esc(c.id) + '">' + esc(c.label) + "</button>";
       }).join("") + "</div>" +
       '<div class="sect"><div class="sect-head"><h2>' + esc(t("home.popTitle")) + "</h2><span id=\"count\">" + prods.length + " " + esc(t("home.results")) + "</span></div>" +
-      '<div class="grid" id="popGrid">' + prods.filter(function (p) { return p.pop; }).map(card).join("") + "</div></div>" +
+      '<div class="grid" id="popGrid">' + prods.map(function (p, i) { return p.pop ? card(p, i) : ""; }).join("") + "</div></div>" +
       '<div class="sect"><div class="sect-head"><h2>' + esc(t("home.allCats")) + '</h2><span></span></div>' +
       '<div class="grid" id="allGrid">' + prods.map(card).join("") + '</div><p class="empty" id="empty">' + esc(t("home.noResults")) + "</p></div></div>" +
       '<div class="info"><div class="wrap"><span>✓ ' + esc(t("delivery.p")) + "</span></div></div>";
