@@ -30,7 +30,8 @@
     "results": "products",
     "noResults": "Nothing matches that name. Try another word or message us on WhatsApp.",
     "catTitle": "Categories",
-    "popTitle": "Most ordered"
+    "popTitle": "Most ordered",
+    "eyebrow": "Neighbourhood grocery · clear prices"
   },
   "cats": [
     {
@@ -381,5 +382,19 @@
     "note": "We confirm the final total on WhatsApp before preparing the order.",
     "msgHdr": "Hello, I'd like to order from Dokkan:",
     "msgTotal": "Total"
-  }
+  },
+  "trust": [
+    {
+      "a": "Home delivery",
+      "b": "Within 60 minutes in town"
+    },
+    {
+      "a": "Cash on delivery",
+      "b": "Cash or wallet"
+    },
+    {
+      "a": "Groceries & household",
+      "b": "Everything for the house"
+    }
+  ]
 }
