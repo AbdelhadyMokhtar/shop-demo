@@ -273,3 +273,11 @@ html.lock{overflow:hidden}
   .bump{animation:none!important}
   .calc-bar i{transition:none!important}
 }
+
+/* mobile card fix: price + actions were clipped inside the 2-up card at 390 */
+@media(max-width:560px){
+  .p .foot{flex-wrap:wrap;gap:8px}
+  .p .foot .price{width:100%}
+  .p .foot-b{width:100%;flex-direction:column;gap:6px;align-items:stretch}
+  .p .foot-b .add,.p .foot-b .ord,.p .foot>.ord{width:100%;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+}
