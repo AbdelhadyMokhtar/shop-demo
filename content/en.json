@@ -1,372 +1,385 @@
 {
- "meta": {
-  "title": "Dokkan — Stationery and Grocery in Maadi",
-  "desc": "Dokkan: a small stationery and grocery shop in Maadi. Published prices, home delivery, orders on WhatsApp."
- },
- "brand": {
-  "name": "DOKKAN",
-  "nameAr": "دكان"
- },
- "nav": {
-  "home": "Catalogue",
-  "offers": "Offers",
-  "delivery": "Delivery",
-  "about": "About",
-  "contact": "Contact"
- },
- "cta": {
-  "order": "Order on WhatsApp",
-  "wa": "WhatsApp us",
-  "call": "Call",
-  "all": "All products",
-  "viewAll": "See everything"
- },
- "home": {
-  "h1": "Everything for the house and the school, with the price on it.",
-  "p": "We list what is in stock only; sold-out items come off the catalogue. Prices in EGP, orders on WhatsApp.",
-  "searchPh": "Search a product…",
-  "searchBtn": "Search",
-  "allCats": "All products",
-  "results": "products",
-  "noResults": "Nothing matches that name. Try another word or message us on WhatsApp.",
-  "catTitle": "Categories",
-  "popTitle": "Most ordered"
- },
- "cats": [
-  {
-   "id": "all",
-   "label": "All"
+  "meta": {
+    "title": "Dokkan — Stationery and Grocery in Maadi",
+    "desc": "Dokkan: a small stationery and grocery shop in Maadi. Published prices, home delivery, orders on WhatsApp."
   },
-  {
-   "id": "grocery",
-   "label": "Grocery"
+  "brand": {
+    "name": "DOKKAN",
+    "nameAr": "دكان"
   },
-  {
-   "id": "school",
-   "label": "Stationery"
+  "nav": {
+    "home": "Catalogue",
+    "offers": "Offers",
+    "delivery": "Delivery",
+    "about": "About",
+    "contact": "Contact"
   },
-  {
-   "id": "drinks",
-   "label": "Drinks"
+  "cta": {
+    "order": "Order on WhatsApp",
+    "wa": "WhatsApp us",
+    "call": "Call",
+    "all": "All products",
+    "viewAll": "See everything"
   },
-  {
-   "id": "home",
-   "label": "Household"
-  }
- ],
- "products": [
-  {
-   "art": "bag",
-   "cat": "grocery",
-   "catL": "Grocery",
-   "name": "Egyptian rice 1 kg",
-   "unit": "bag",
-   "price": "38",
-   "old": "",
-   "badge": "",
-   "pop": true
+  "home": {
+    "h1": "Everything for the house and the school, with the price on it.",
+    "p": "We list what is in stock only; sold-out items come off the catalogue. Prices in EGP, orders on WhatsApp.",
+    "searchPh": "Search a product…",
+    "searchBtn": "Search",
+    "allCats": "All products",
+    "results": "products",
+    "noResults": "Nothing matches that name. Try another word or message us on WhatsApp.",
+    "catTitle": "Categories",
+    "popTitle": "Most ordered"
   },
-  {
-   "art": "bag",
-   "cat": "grocery",
-   "catL": "Grocery",
-   "name": "Sugar 1 kg",
-   "unit": "bag",
-   "price": "42",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "bottle",
-   "cat": "grocery",
-   "catL": "Grocery",
-   "name": "Cooking oil 1 L",
-   "unit": "bottle",
-   "price": "145",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "box",
-   "cat": "grocery",
-   "catL": "Grocery",
-   "name": "Tea 250 g",
-   "unit": "box",
-   "price": "95",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "box",
-   "cat": "grocery",
-   "catL": "Grocery",
-   "name": "Pasta 400 g",
-   "unit": "pack",
-   "price": "18",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "can",
-   "cat": "grocery",
-   "catL": "Grocery",
-   "name": "Tuna 140 g",
-   "unit": "can",
-   "price": "65",
-   "old": "75",
-   "badge": "Offer",
-   "pop": false
-  },
-  {
-   "art": "pen",
-   "cat": "school",
-   "catL": "Stationery",
-   "name": "Blue pens (6)",
-   "unit": "pack",
-   "price": "30",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "pen",
-   "cat": "school",
-   "catL": "Stationery",
-   "name": "HB pencils (12)",
-   "unit": "pack",
-   "price": "45",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "book",
-   "cat": "school",
-   "catL": "Stationery",
-   "name": "Notebook 60 pages",
-   "unit": "each",
-   "price": "22",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "book",
-   "cat": "school",
-   "catL": "Stationery",
-   "name": "A4 sketch pad",
-   "unit": "pad",
-   "price": "35",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "bag",
-   "cat": "school",
-   "catL": "Stationery",
-   "name": "School backpack",
-   "unit": "each",
-   "price": "320",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "bottle",
-   "cat": "drinks",
-   "catL": "Drinks",
-   "name": "Mineral water 1.5 L",
-   "unit": "bottle",
-   "price": "7",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "can",
-   "cat": "drinks",
-   "catL": "Drinks",
-   "name": "Cola 330 ml",
-   "unit": "can",
-   "price": "15",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "bottle",
-   "cat": "drinks",
-   "catL": "Drinks",
-   "name": "Mango juice 1 L",
-   "unit": "carton",
-   "price": "38",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "bottle",
-   "cat": "home",
-   "catL": "Household",
-   "name": "Dish soap 1 L",
-   "unit": "bottle",
-   "price": "55",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "bag",
-   "cat": "home",
-   "catL": "Household",
-   "name": "Laundry powder 2 kg",
-   "unit": "bag",
-   "price": "180",
-   "old": "",
-   "badge": "",
-   "pop": true
-  },
-  {
-   "art": "box",
-   "cat": "home",
-   "catL": "Household",
-   "name": "Tissues (4 boxes)",
-   "unit": "pack",
-   "price": "60",
-   "old": "",
-   "badge": "",
-   "pop": false
-  },
-  {
-   "art": "bottle",
-   "cat": "home",
-   "catL": "Household",
-   "name": "Bleach 1 L",
-   "unit": "bottle",
-   "price": "25",
-   "old": "",
-   "badge": "",
-   "pop": false
-  }
- ],
- "offers": {
-  "h": "Offers",
-  "p": "Discounts rotate weekly on selected items. Limited stock.",
-  "note": "An offer runs while stock lasts and does not stack with other discounts.",
-  "items": [
-   {
-    "name": "School bundle",
-    "desc": "Notebook + sketch pad + pen pack for 90 EGP instead of 102.",
-    "price": "90",
-    "old": "102"
-   },
-   {
-    "name": "House bundle",
-    "desc": "Laundry powder 2 kg + bleach 1 L for 195 EGP instead of 205.",
-    "price": "195",
-    "old": "205"
-   },
-   {
-    "name": "Tea offer",
-    "desc": "Two boxes of tea for 175 EGP instead of 190.",
-    "price": "175",
-    "old": "190"
-   }
-  ]
- },
- "delivery": {
-  "h": "Delivery",
-  "p": "We deliver in Maadi and nearby. Minimum order 150 EGP, delivery 25 EGP.",
-  "rows": [
-   {
-    "z": "Maadi and Manial",
-    "t": "Same day",
-    "f": "25 EGP"
-   },
-   {
-    "z": "Dar El-Salam and Old Cairo",
-    "t": "Same or next day",
-    "f": "35 EGP"
-   },
-   {
-    "z": "Pickup from the shop",
-    "t": "20 minutes",
-    "f": "Free"
-   }
+  "cats": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "grocery",
+      "label": "Grocery"
+    },
+    {
+      "id": "school",
+      "label": "Stationery"
+    },
+    {
+      "id": "drinks",
+      "label": "Drinks"
+    },
+    {
+      "id": "home",
+      "label": "Household"
+    }
   ],
-  "note": "Orders after 7pm are arranged the next morning. Pay cash on delivery or by transfer.",
-  "hoursH": "Shop hours",
-  "hours": [
-   {
-    "d": "Saturday — Thursday",
-    "t": "8am — 11pm"
-   },
-   {
-    "d": "Friday",
-    "t": "2pm — 11pm"
-   }
-  ]
- },
- "about": {
-  "h": "About Dokkan",
-  "p": "A small shop in Maadi selling stationery, groceries and household goods. We list only what is in stock.",
-  "storyP": "Dokkan started in 2019 as a stationery kiosk on the corner. Today it is a shop open from 8am to 11pm, delivering across Maadi.",
-  "storyP2": "The idea on the site is simple: see the price before you order, and know what is in stock before you leave the house. Sold-out items come off the catalogue immediately.",
-  "vals": [
-   {
-    "t": "Published prices",
-    "d": "Every product shows its price, no asking at the counter."
-   },
-   {
-    "t": "In stock only",
-    "d": "Sold-out products come off the catalogue."
-   },
-   {
-    "t": "Same-day delivery",
-    "d": "Maadi orders arrive the same day."
-   }
-  ]
- },
- "contact": {
-  "h": "Contact",
-  "p": "Call or message on WhatsApp; we reply within minutes during opening hours.",
-  "addrH": "Shop",
-  "addr": "Street 9, Maadi — next to the metro station",
-  "addrNote": "Pickup from the shop within 20 minutes.",
-  "phoneH": "Phone and WhatsApp",
-  "phoneNote": "WhatsApp is fastest for orders.",
-  "faqH": "Common questions",
-  "faq": [
-   {
-    "q": "Do you deliver outside Maadi?",
-    "a": "Dar El-Salam and Old Cairo, same or next day. For anywhere else, message us and we will check."
-   },
-   {
-    "q": "Can I pay by card?",
-    "a": "Cash on delivery or transfer. Cards are not available yet."
-   },
-   {
-    "q": "Do prices change?",
-    "a": "They follow our suppliers. Any change shows on the site a day before it applies in the shop."
-   }
-  ]
- },
- "js": {
-  "waIntro": "Hello, I came from the Dokkan website",
-  "orderTpl": "Hello, I would like to order: {name} - {price} EGP ({unit}).",
-  "required": "",
-  "egp": "EGP"
- },
- "foot": {
-  "about": "Dokkan — stationery and grocery in Maadi. This site is a demo for a fictional shop; all products and prices are invented.",
-  "linksH": "Pages",
-  "contactH": "Contact",
-  "rights": "All rights reserved",
-  "demo": "Demo site — fictional data"
- }
+  "products": [
+    {
+      "art": "bag",
+      "cat": "grocery",
+      "catL": "Grocery",
+      "name": "Egyptian rice 1 kg",
+      "unit": "bag",
+      "price": "38",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "bag",
+      "cat": "grocery",
+      "catL": "Grocery",
+      "name": "Sugar 1 kg",
+      "unit": "bag",
+      "price": "42",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "bottle",
+      "cat": "grocery",
+      "catL": "Grocery",
+      "name": "Cooking oil 1 L",
+      "unit": "bottle",
+      "price": "145",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "box",
+      "cat": "grocery",
+      "catL": "Grocery",
+      "name": "Tea 250 g",
+      "unit": "box",
+      "price": "95",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "box",
+      "cat": "grocery",
+      "catL": "Grocery",
+      "name": "Pasta 400 g",
+      "unit": "pack",
+      "price": "18",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "can",
+      "cat": "grocery",
+      "catL": "Grocery",
+      "name": "Tuna 140 g",
+      "unit": "can",
+      "price": "65",
+      "old": "75",
+      "badge": "Offer",
+      "pop": false
+    },
+    {
+      "art": "pen",
+      "cat": "school",
+      "catL": "Stationery",
+      "name": "Blue pens (6)",
+      "unit": "pack",
+      "price": "30",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "pen",
+      "cat": "school",
+      "catL": "Stationery",
+      "name": "HB pencils (12)",
+      "unit": "pack",
+      "price": "45",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "book",
+      "cat": "school",
+      "catL": "Stationery",
+      "name": "Notebook 60 pages",
+      "unit": "each",
+      "price": "22",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "book",
+      "cat": "school",
+      "catL": "Stationery",
+      "name": "A4 sketch pad",
+      "unit": "pad",
+      "price": "35",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "bag",
+      "cat": "school",
+      "catL": "Stationery",
+      "name": "School backpack",
+      "unit": "each",
+      "price": "320",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "bottle",
+      "cat": "drinks",
+      "catL": "Drinks",
+      "name": "Mineral water 1.5 L",
+      "unit": "bottle",
+      "price": "7",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "can",
+      "cat": "drinks",
+      "catL": "Drinks",
+      "name": "Cola 330 ml",
+      "unit": "can",
+      "price": "15",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "bottle",
+      "cat": "drinks",
+      "catL": "Drinks",
+      "name": "Mango juice 1 L",
+      "unit": "carton",
+      "price": "38",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "bottle",
+      "cat": "home",
+      "catL": "Household",
+      "name": "Dish soap 1 L",
+      "unit": "bottle",
+      "price": "55",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "bag",
+      "cat": "home",
+      "catL": "Household",
+      "name": "Laundry powder 2 kg",
+      "unit": "bag",
+      "price": "180",
+      "old": "",
+      "badge": "",
+      "pop": true
+    },
+    {
+      "art": "box",
+      "cat": "home",
+      "catL": "Household",
+      "name": "Tissues (4 boxes)",
+      "unit": "pack",
+      "price": "60",
+      "old": "",
+      "badge": "",
+      "pop": false
+    },
+    {
+      "art": "bottle",
+      "cat": "home",
+      "catL": "Household",
+      "name": "Bleach 1 L",
+      "unit": "bottle",
+      "price": "25",
+      "old": "",
+      "badge": "",
+      "pop": false
+    }
+  ],
+  "offers": {
+    "h": "Offers",
+    "p": "Discounts rotate weekly on selected items. Limited stock.",
+    "note": "An offer runs while stock lasts and does not stack with other discounts.",
+    "items": [
+      {
+        "name": "School bundle",
+        "desc": "Notebook + sketch pad + pen pack for 90 EGP instead of 102.",
+        "price": "90",
+        "old": "102"
+      },
+      {
+        "name": "House bundle",
+        "desc": "Laundry powder 2 kg + bleach 1 L for 195 EGP instead of 205.",
+        "price": "195",
+        "old": "205"
+      },
+      {
+        "name": "Tea offer",
+        "desc": "Two boxes of tea for 175 EGP instead of 190.",
+        "price": "175",
+        "old": "190"
+      }
+    ]
+  },
+  "delivery": {
+    "h": "Delivery",
+    "p": "We deliver in Maadi and nearby. Minimum order 150 EGP, delivery 25 EGP.",
+    "rows": [
+      {
+        "z": "Maadi and Manial",
+        "t": "Same day",
+        "f": "25 EGP"
+      },
+      {
+        "z": "Dar El-Salam and Old Cairo",
+        "t": "Same or next day",
+        "f": "35 EGP"
+      },
+      {
+        "z": "Pickup from the shop",
+        "t": "20 minutes",
+        "f": "Free"
+      }
+    ],
+    "note": "Orders after 7pm are arranged the next morning. Pay cash on delivery or by transfer.",
+    "hoursH": "Shop hours",
+    "hours": [
+      {
+        "d": "Saturday — Thursday",
+        "t": "8am — 11pm"
+      },
+      {
+        "d": "Friday",
+        "t": "2pm — 11pm"
+      }
+    ]
+  },
+  "about": {
+    "h": "About Dokkan",
+    "p": "A small shop in Maadi selling stationery, groceries and household goods. We list only what is in stock.",
+    "storyP": "Dokkan started in 2019 as a stationery kiosk on the corner. Today it is a shop open from 8am to 11pm, delivering across Maadi.",
+    "storyP2": "The idea on the site is simple: see the price before you order, and know what is in stock before you leave the house. Sold-out items come off the catalogue immediately.",
+    "vals": [
+      {
+        "t": "Published prices",
+        "d": "Every product shows its price, no asking at the counter."
+      },
+      {
+        "t": "In stock only",
+        "d": "Sold-out products come off the catalogue."
+      },
+      {
+        "t": "Same-day delivery",
+        "d": "Maadi orders arrive the same day."
+      }
+    ]
+  },
+  "contact": {
+    "h": "Contact",
+    "p": "Call or message on WhatsApp; we reply within minutes during opening hours.",
+    "addrH": "Shop",
+    "addr": "Street 9, Maadi — next to the metro station",
+    "addrNote": "Pickup from the shop within 20 minutes.",
+    "phoneH": "Phone and WhatsApp",
+    "phoneNote": "WhatsApp is fastest for orders.",
+    "faqH": "Common questions",
+    "faq": [
+      {
+        "q": "Do you deliver outside Maadi?",
+        "a": "Dar El-Salam and Old Cairo, same or next day. For anywhere else, message us and we will check."
+      },
+      {
+        "q": "Can I pay by card?",
+        "a": "Cash on delivery or transfer. Cards are not available yet."
+      },
+      {
+        "q": "Do prices change?",
+        "a": "They follow our suppliers. Any change shows on the site a day before it applies in the shop."
+      }
+    ]
+  },
+  "js": {
+    "waIntro": "Hello, I came from the Dokkan website",
+    "orderTpl": "Hello, I would like to order: {name} - {price} EGP ({unit}).",
+    "required": "",
+    "egp": "EGP"
+  },
+  "foot": {
+    "about": "Dokkan — stationery and grocery in Maadi. This site is a demo for a fictional shop; all products and prices are invented.",
+    "linksH": "Pages",
+    "contactH": "Contact",
+    "rights": "All rights reserved",
+    "demo": "Demo site — fictional data"
+  },
+  "cart": {
+    "h": "Your order",
+    "add": "Add to cart",
+    "added": "Added ✓",
+    "empty": "Your cart is empty — add products.",
+    "total": "Total",
+    "send": "Send order on WhatsApp",
+    "remove": "Remove",
+    "close": "Close",
+    "note": "We confirm the final total on WhatsApp before preparing the order.",
+    "msgHdr": "Hello, I'd like to order from Dokkan:",
+    "msgTotal": "Total"
+  }
 }
