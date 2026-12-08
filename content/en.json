@@ -396,5 +396,22 @@
       "a": "Groceries & household",
       "b": "Everything for the house"
     }
-  ]
+  ],
+  "calc": {
+    "kicker": "Delivery calculator",
+    "h": "See what delivery costs and when it lands",
+    "p": "Pick your area and set the order value. The total and arrival time update live.",
+    "zoneL": "Area",
+    "valueL": "Order value",
+    "feeL": "Delivery",
+    "timeL": "Arrival",
+    "totalL": "Total",
+    "unit": "EGP",
+    "free": "Free",
+    "ok": "You are over the {min} EGP minimum - ready to send.",
+    "minwarn": "The minimum order is {min} EGP - a little short.",
+    "cta": "Send the order on WhatsApp",
+    "note": "Delivery is priced by area. The final price is confirmed on WhatsApp before packing.",
+    "msgHdr": "Hello, I would like to order from DOKKAN:"
+  }
 }

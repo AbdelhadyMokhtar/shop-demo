@@ -158,6 +158,31 @@
     return '<section class="phead"><div class="wrap"><div class="crumbs">' + esc(t("nav." + k)) + " · " + esc(t("brand.name")) + "</div><h1>" + esc(t(k + ".h")) + "</h1><p>" + esc(t(k + ".p")) + "</p></div></section>";
   }
 
+
+  function calcSection() {
+    var rows = t("delivery.rows") || [];
+    var min = 150;
+    return '<section class="calc" id="calc" data-min="' + min + '" data-unit="' + esc(t("calc.unit")) + '" data-free="' + esc(t("calc.free")) + '"' +
+      ' data-ok="' + esc(t("calc.ok")) + '" data-minwarn="' + esc(t("calc.minwarn")) + '" data-msg-hdr="' + esc(t("calc.msgHdr")) + '"' +
+      ' data-value-l="' + esc(t("calc.valueL")) + '" data-zone-l="' + esc(t("calc.zoneL")) + '" data-fee-l="' + esc(t("calc.feeL")) + '" data-total-l="' + esc(t("calc.totalL")) + '"><div class="wrap"><div class="calc-in">' +
+      '<div class="calc-hd"><span class="eyebrow">' + esc(t("calc.kicker")) + "</span><h2>" + esc(t("calc.h")) + "</h2><p>" + esc(t("calc.p")) + "</p></div>" +
+      '<div class="calc-bd">' +
+      '<div class="calc-f"><span class="calc-l">' + esc(t("calc.zoneL")) + '</span><div class="calc-opts" id="dcZones">' +
+      rows.map(function (r, i) {
+        var fee = /[0-9٠-٩]/.test(r.f) ? r.f.replace(/[^0-9٠-٩]/g, "") : "0";
+        return '<button type="button" data-fee="' + fee + '" data-zone="' + esc(r.z) + '" data-time="' + esc(r.t) + '"' + (i === 0 ? ' class="on"' : "") + ">" +
+          esc(r.z) + "<small>" + esc(r.t) + " · " + esc(r.f) + "</small></button>";
+      }).join("") + "</div></div>" +
+      '<label class="calc-f"><span class="calc-l">' + esc(t("calc.valueL")) + '<b class="num" id="dcValueOut">180</b></span>' +
+      '<input type="range" id="dcValue" min="50" max="600" step="10" value="180" aria-label="' + esc(t("calc.valueL")) + '"></label>' +
+      '<div id="dcBarWrap"><div class="calc-bar"><i id="dcBar"></i></div><p class="calc-hint" id="dcHint"></p></div>' +
+      '<div class="calc-rows"><div><span>' + esc(t("calc.feeL")) + '</span><b id="dcFee">—</b></div>' +
+      "<div><span>" + esc(t("calc.timeL")) + '</span><b id="dcTime">—</b></div></div>' +
+      '<div class="calc-out"><span>' + esc(t("calc.totalL")) + '</span><b class="num" id="dcTotal">205</b><small>' + esc(t("calc.unit")) + "</small></div>" +
+      '<a class="ord calc-cta" id="dcCta" href="#" target="_blank" rel="noopener">' + esc(t("calc.cta")) + "</a>" +
+      '<p class="calc-note">' + esc(t("calc.note")) + "</p>" +
+      "</div></div></div></section>";
+  }
   var R = {};
   var VIS2 = '<svg class="vis2" viewBox="0 0 460 300" role="img" aria-label="دكان">' +
     '<rect width="460" height="300" rx="16" fill="#E8ECFB"/>' +
@@ -187,7 +212,7 @@
         var ics = ['<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>', '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>', '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>'];
         return '<div><span class="ic">' + ics[i % 3] + "</span><span><b>" + esc(x.a) + "</b><small>" + esc(x.b) + "</small></span></div>";
       }).join("") + "</div></section>" +
-      '<div class="wrap"><div class="chips" id="chips">' + cats.map(function (c, i) {
+      calcSection() + '<div class="wrap"><div class="chips" id="chips">' + cats.map(function (c, i) {
         return '<button class="chip' + (i === 0 ? " on" : "") + '" type="button" data-cat="' + esc(c.id) + '">' + esc(c.label) + "</button>";
       }).join("") + "</div>" +
       '<div class="sect"><div class="sect-head"><h2>' + esc(t("home.popTitle")) + "</h2><span id=\"count\">" + prods.length + " " + esc(t("home.results")) + "</span></div>" +
@@ -305,4 +330,149 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cartOpen(false); });
 
   load();
+})();
+
+/* ================= PRO layer: reveal, count-up, delivery calculator ================= */
+(function () {
+  "use strict";
+  var C = window.CONFIG || {};
+  var RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var STAG = ".p,.chip,.trustbar .wrap>div,.calc-opts button";
+  var CNT = "#count";
+
+  function toNum(v) {
+    return parseFloat(String(v).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "")) || 0;
+  }
+  function animNum(el, to) {
+    if (!el) return;
+    if (RM) { el.textContent = to.toLocaleString("en-US"); return; }
+    var from = toNum(el.textContent);
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    if (from === to) { el.textContent = to.toLocaleString("en-US"); return; }
+    var t0 = performance.now(), D = 520;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e).toLocaleString("en-US");
+      if (k < 1) requestAnimationFrame(step); else el.textContent = to.toLocaleString("en-US");
+    }
+    requestAnimationFrame(step);
+  }
+  function countUp(el) {
+    if (el.__c) return; el.__c = 1;
+    var raw = el.textContent.trim();
+    var m = raw.match(/^([^0-9٠-٩]*)([0-9٠-٩][0-9٠-٩,.]*)([^0-9]*)$/);
+    if (!m) return;
+    var pre = m[1], digits = m[2], suf = m[3], target = toNum(digits);
+    if (!isFinite(target) || target <= 0) return;
+    if (RM) { el.textContent = raw; return; }
+    var dec = (digits.split(".")[1] || "").length, t0 = performance.now(), D = 900;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3), v = target * e;
+      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suf;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    el.textContent = pre + (dec ? (0).toFixed(dec) : "0") + suf;
+    requestAnimationFrame(step);
+  }
+
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      if (en.target.hasAttribute("data-cnt")) countUp(en.target);
+      else en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }) : null;
+
+  function watch(el) {
+    if (!io) { el.classList.add("in"); if (el.hasAttribute("data-cnt")) countUp(el); return; }
+    io.observe(el);
+  }
+  var busy = false;
+  function enhance() {
+    if (busy) return; busy = true;
+    var root = document.querySelector("[data-render]") || document.body;
+    if (root) {
+      Array.prototype.forEach.call(root.querySelectorAll("section,.band,.sect,.trustbar,.info,.calc"), function (s) {
+        if (s.classList.contains("reveal") || s.closest(".hero2") || s.id === "calc") return;
+        s.classList.add("reveal"); watch(s);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(STAG), function (el) {
+        if (el.classList.contains("reveal")) return;
+        var sibs = el.parentNode ? el.parentNode.children : [], idx = Array.prototype.indexOf.call(sibs, el);
+        el.classList.add("reveal");
+        el.style.setProperty("--d", Math.min(idx, 6) * 70 + "ms");
+        watch(el);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(CNT), function (el) {
+        if (el.hasAttribute("data-cnt")) return;
+        el.setAttribute("data-cnt", "1"); watch(el);
+      });
+    }
+    busy = false;
+  }
+
+  /* ---- delivery calculator ---- */
+  function waLink(x) { return "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(x); }
+  function calc() {
+    var box = document.getElementById("calc");
+    if (!box || box.__w) return;
+    box.__w = 1;
+    var st = { value: 180, zone: null };
+    var inp = document.getElementById("dcValue"), out = document.getElementById("dcValueOut");
+    var tot = document.getElementById("dcTotal"), feeEl = document.getElementById("dcFee");
+    var timeEl = document.getElementById("dcTime"), hint = document.getElementById("dcHint");
+    var bar = document.getElementById("dcBar"), barWrap = document.getElementById("dcBarWrap");
+    var cta = document.getElementById("dcCta");
+    var min = parseFloat(box.getAttribute("data-min")) || 0;
+    function picked() {
+      var b = box.querySelector("#dcZones button.on");
+      return b ? { fee: parseFloat(b.getAttribute("data-fee")) || 0, zone: b.getAttribute("data-zone") || "", time: b.getAttribute("data-time") || "" } : { fee: 0, zone: "", time: "" };
+    }
+    function render(anim) {
+      st.zone = picked();
+      var total = st.value + st.zone.fee;
+      animNum(tot, total);
+      if (feeEl) feeEl.textContent = st.zone.fee ? st.zone.fee + " " + box.getAttribute("data-unit") : box.getAttribute("data-free");
+      if (timeEl) timeEl.textContent = st.zone.time;
+      if (out) out.textContent = st.value;
+      if (bar) bar.style.width = Math.min(100, (st.value / min) * 100) + "%";
+      var ok = st.value >= min;
+      if (barWrap) barWrap.classList.toggle("ok", ok);
+      if (hint) {
+        hint.className = "calc-hint" + (ok ? "" : " bad");
+        hint.textContent = ok ? box.getAttribute("data-ok").replace("{min}", min) : box.getAttribute("data-minwarn").replace("{min}", min);
+      }
+      var msg = box.getAttribute("data-msg-hdr") + "\n" +
+        "• " + box.getAttribute("data-value-l") + ": " + st.value + " " + box.getAttribute("data-unit") + "\n" +
+        "• " + box.getAttribute("data-zone-l") + ": " + st.zone.zone + " (" + st.zone.time + ")\n" +
+        "• " + box.getAttribute("data-fee-l") + ": " + (st.zone.fee ? st.zone.fee : box.getAttribute("data-free")) + "\n" +
+        box.getAttribute("data-total-l") + ": " + total + " " + box.getAttribute("data-unit");
+      if (cta) cta.href = waLink(msg);
+    }
+    if (inp) inp.addEventListener("input", function () { st.value = parseInt(inp.value, 10) || 0; render(true); });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("#dcZones button");
+      if (!b) return;
+      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      render(true);
+    });
+    render(false);
+  }
+
+  function boot() {
+    var host = document.querySelector("[data-render]");
+    if (host && !host.__mo) {
+      host.__mo = 1;
+      new MutationObserver(function () { setTimeout(function () { enhance(); calc(); }, 60); }).observe(host, { childList: true });
+    }
+    enhance(); calc();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  var iv = setInterval(function () {
+    var host = document.querySelector("[data-render]");
+    if (host && host.children.length) { clearInterval(iv); boot(); }
+  }, 80);
 })();
