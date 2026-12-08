@@ -203,3 +203,5 @@ html.lock{overflow:hidden}
   .foot .cols{grid-template-columns:1fr;gap:var(--s2)}
 }
 @media(max-width:760px){.hero2-v{max-width:330px}.hero2{gap:var(--s2)}}
+/* phone/number bidi isolation */
+.phn{unicode-bidi:isolate;direction:ltr;display:inline-block;white-space:nowrap}
