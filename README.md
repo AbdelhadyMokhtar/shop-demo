@@ -1,7 +1,13 @@
-# DOKKAN — shop catalogue demo
+# دكان — ديمو موقع محل تجاري
 
-Arabic-first RTL catalogue demo for a fictional neighbourhood shop (portfolio demo, not a real client).
+موقع تجريبي (ديمو) لمحل تجاري: كتالوج ١٨ منتج بأقسام وبحث فوري، سعر ووحدة لكل منتج، والطلب على واتساب.
 
-Pages: catalogue with live search and categories, offers, delivery, about, contact, case-study.
+- **الموقع:** https://abdelhadymokhtar.github.io/shop-demo/
+- **ديمو تجريبي:** اسم المحل والمنتجات والأسعار كلها وهمية، مش شغل عميل حقيقي.
+- **شغال على GitHub Pages:** صفحات static بـ HTML و CSS و JavaScript، من غير سيرفر ولا نظام دفع.
 
-Live: https://abdelhadymokhtar.github.io/shop-demo/
+## الصفحات
+`index.html` الكتالوج · `offers.html` العروض · `delivery.html` التوصيل · `about.html` عن المحل · `contact.html` تواصل · `case-study.html` دراسة الحالة
+
+## المحتوى
+النصوص والأسعار في `content/ar.json` و `content/en.json`، ورقم الواتساب في `assets/js/config.js`.
